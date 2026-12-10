@@ -2,25 +2,77 @@ import { useEffect, useRef } from "react";
 import "./styles/WhatIDo.css";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
+interface WhatIDoItem {
+  title: string;
+  subtitle: string;
+  description: string;
+  skills: string[];
+}
+
+const whatIDoItems: WhatIDoItem[] = [
+  {
+    title: "FRONTEND",
+    subtitle: "Building Interactive UIs",
+    description:
+      "Crafting performant, responsive interfaces with modern frameworks. From SPAs to micro-frontends, I deliver pixel-perfect experiences.",
+    skills: [
+      "React.js",
+      "Vue.js",
+      "Next.js",
+      "TypeScript",
+      "JavaScript",
+      "Material UI",
+      "HTML5",
+      "CSS3",
+    ],
+  },
+  {
+    title: "BACKEND",
+    subtitle: "Scalable Server Architecture",
+    description:
+      "Designing robust APIs and microservices. From CMS platforms to complex business logic, I build backends that scale.",
+    skills: [
+      "Node.js",
+      "Express.js",
+      "FastAPI",
+      "MongoDB",
+      "PostgreSQL",
+      "REST APIs",
+      "Microservices",
+      "Python",
+    ],
+  },
+  {
+    title: "AI",
+    subtitle: "Agentic Systems & AI Agents",
+    description:
+      "Building autonomous multi-agent systems and retrieval pipelines. From orchestration to tool integration, I engineer intelligent AI solutions.",
+    skills: ["Langchain", "Langgraph", "RAG", "MCP", "AI Agent", "A2A"],
+  },
+];
+
 const WhatIDo = () => {
   const containerRef = useRef<(HTMLDivElement | null)[]>([]);
   const setRef = (el: HTMLDivElement | null, index: number) => {
     containerRef.current[index] = el;
   };
   useEffect(() => {
+    const containers = containerRef.current.filter(
+      (container): container is HTMLDivElement => container !== null
+    );
+    const handlers = new Map<HTMLDivElement, () => void>();
+
     if (ScrollTrigger.isTouch) {
-      containerRef.current.forEach((container) => {
-        if (container) {
-          container.classList.remove("what-noTouch");
-          container.addEventListener("click", () => handleClick(container));
-        }
+      containers.forEach((container) => {
+        container.classList.remove("what-noTouch");
+        const onClick = () => handleClick(container);
+        handlers.set(container, onClick);
+        container.addEventListener("click", onClick);
       });
     }
     return () => {
-      containerRef.current.forEach((container) => {
-        if (container) {
-          container.removeEventListener("click", () => handleClick(container));
-        }
+      handlers.forEach((onClick, container) => {
+        container.removeEventListener("click", onClick);
       });
     };
   }, []);
@@ -58,94 +110,54 @@ const WhatIDo = () => {
               />
             </svg>
           </div>
-          <div
-            className="what-content what-noTouch"
-            ref={(el) => setRef(el, 0)}
-          >
-            <div className="what-border1">
-              <svg height="100%">
-                <line
-                  x1="0"
-                  y1="0"
-                  x2="100%"
-                  y2="0"
-                  stroke="white"
-                  strokeWidth="2"
-                  strokeDasharray="6,6"
-                />
-                <line
-                  x1="0"
-                  y1="100%"
-                  x2="100%"
-                  y2="100%"
-                  stroke="white"
-                  strokeWidth="2"
-                  strokeDasharray="6,6"
-                />
-              </svg>
-            </div>
-            <div className="what-corner"></div>
+          {whatIDoItems.map((item, index) => (
+            <div
+              key={item.title}
+              className="what-content what-noTouch"
+              ref={(el) => setRef(el, index)}
+            >
+              <div className="what-border1">
+                <svg height="100%">
+                  {index === 0 && (
+                    <line
+                      x1="0"
+                      y1="0"
+                      x2="100%"
+                      y2="0"
+                      stroke="white"
+                      strokeWidth="2"
+                      strokeDasharray="6,6"
+                    />
+                  )}
+                  <line
+                    x1="0"
+                    y1="100%"
+                    x2="100%"
+                    y2="100%"
+                    stroke="white"
+                    strokeWidth="2"
+                    strokeDasharray="6,6"
+                  />
+                </svg>
+              </div>
+              <div className="what-corner"></div>
 
-            <div className="what-content-in">
-              <h3>FRONTEND</h3>
-              <h4>Building Interactive UIs</h4>
-              <p>
-                Crafting performant, responsive interfaces with modern frameworks.
-                From SPAs to micro-frontends, I deliver pixel-perfect experiences.
-              </p>
-              <h5>Skillset & tools</h5>
-              <div className="what-content-flex">
-                <div className="what-tags">React.js</div>
-                <div className="what-tags">Vue.js</div>
-                <div className="what-tags">Next.js</div>
-                <div className="what-tags">TypeScript</div>
-                <div className="what-tags">JavaScript</div>
-                <div className="what-tags">Material UI</div>
-                <div className="what-tags">HTML5</div>
-                <div className="what-tags">CSS3</div>
+              <div className="what-content-in">
+                <h3>{item.title}</h3>
+                <h4>{item.subtitle}</h4>
+                <p>{item.description}</p>
+                <h5>Skillset & tools</h5>
+                <div className="what-content-flex">
+                  {item.skills.map((skill) => (
+                    <div className="what-tags" key={skill}>
+                      {skill}
+                    </div>
+                  ))}
+                </div>
+                <div className="what-arrow"></div>
               </div>
-              <div className="what-arrow"></div>
             </div>
-          </div>
-          <div
-            className="what-content what-noTouch"
-            ref={(el) => setRef(el, 1)}
-          >
-            <div className="what-border1">
-              <svg height="100%">
-                <line
-                  x1="0"
-                  y1="100%"
-                  x2="100%"
-                  y2="100%"
-                  stroke="white"
-                  strokeWidth="2"
-                  strokeDasharray="6,6"
-                />
-              </svg>
-            </div>
-            <div className="what-corner"></div>
-            <div className="what-content-in">
-              <h3>BACKEND</h3>
-              <h4>Scalable Server Architecture</h4>
-              <p>
-                Designing robust APIs and microservices. From CMS platforms to
-                complex business logic, I build backends that scale.
-              </p>
-              <h5>Skillset & tools</h5>
-              <div className="what-content-flex">
-                <div className="what-tags">Node.js</div>
-                <div className="what-tags">Express.js</div>
-                <div className="what-tags">FastAPI</div>
-                <div className="what-tags">MongoDB</div>
-                <div className="what-tags">PostgreSQL</div>
-                <div className="what-tags">REST APIs</div>
-                <div className="what-tags">Microservices</div>
-                <div className="what-tags">Python</div>
-              </div>
-              <div className="what-arrow"></div>
-            </div>
-          </div>
+          ))}
         </div>
       </div>
     </div>
@@ -155,16 +167,16 @@ const WhatIDo = () => {
 export default WhatIDo;
 
 function handleClick(container: HTMLDivElement) {
-  container.classList.toggle("what-content-active");
+  const isActive = container.classList.toggle("what-content-active");
   container.classList.remove("what-sibling");
   if (container.parentElement) {
-    const siblings = Array.from(container.parentElement.children);
+    const siblings = Array.from(container.parentElement.children).filter(
+      (el) => el !== container && el.classList.contains("what-content")
+    );
 
     siblings.forEach((sibling) => {
-      if (sibling !== container) {
-        sibling.classList.remove("what-content-active");
-        sibling.classList.toggle("what-sibling");
-      }
+      sibling.classList.remove("what-content-active");
+      sibling.classList.toggle("what-sibling", isActive);
     });
   }
 }

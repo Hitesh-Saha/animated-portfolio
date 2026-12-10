@@ -109,7 +109,7 @@ npm run build
 | Section | Description |
 |---|---|
 | **Landing** | Hero with animated name and role cycling |
-| **About** | Bio — Full Stack AI Developer, 4+ years experience |
+| **About** | Bio — Software Engineer, AI Engineer, 5 years experience |
 | **Career** | Timeline: Ziroh Labs → Mercedes-Benz R&D (MBRDI) → Boeing India |
 | **Tech Stack** | Interactive physics ball pit with 13+ tech logos |
 | **What I Do** | Frontend, Backend, and DevOps skill breakdown |

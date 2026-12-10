@@ -23,9 +23,9 @@ const Career = () => {
             </div>
             <p>
               Developed reusable frontend components for a secure, end-to-end
-              encrypted email platform using HTML5, JavaScript & CSS. Reduced
-              UI load time by 40% through JavaScript optimization and revamped
-              the company website, boosting traffic by 15%.
+              encrypted email platform using HTML5, JavaScript & CSS. Reduced UI
+              load time by 40% through JavaScript optimization and revamped the
+              company website, boosting traffic by 15%.
             </p>
           </div>
           <div className="career-info-box">
@@ -53,7 +53,8 @@ const Career = () => {
               <h3>NOW</h3>
             </div>
             <p>
-              Building a Wind Tunnel Testing application on a microservices
+              Building a modernized digital platform for Wind Tunnel Testing of
+              two programs, replacing legacy systems. Built on a microservices
               architecture using Next.js, Node.js, Flask & PostgreSQL. Deployed
               and orchestrated services on Kubernetes & OpenShift, enabling
               scalable, real-time data acquisition and analysis for aerodynamic

@@ -23,7 +23,7 @@ const projects = [
     image: "/images/portfolio.png",
   },
   {
-    title: "KUCafe",
+    title: "KU Cafe",
     category: "Static Cafe Catalog",
     tools: "Javascript, HTML5, CSS3",
     image: "/images/cafe.png",
